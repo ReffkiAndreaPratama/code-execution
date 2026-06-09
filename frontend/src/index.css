@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #0F172A;
+    color: #f1f5f9;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+
+  /* Selection */
+  ::selection { background: #3B82F630; color: inherit; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm
+           transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-1
+           focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed
+           active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply btn bg-accent hover:bg-accent-hover text-white focus:ring-accent
+           shadow-md shadow-accent/20 hover:shadow-accent/30;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-bg-tertiary text-slate-300 hover:text-white
+           border border-bg-tertiary hover:border-slate-500 focus:ring-bg-tertiary;
+  }
+
+  .btn-danger {
+    @apply btn bg-error/10 hover:bg-error/20 text-error border border-error/30 focus:ring-error;
+  }
+
+  .panel {
+    @apply bg-bg-secondary border border-bg-tertiary rounded-xl;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between px-4 py-2.5 border-b border-bg-tertiary;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success { @apply badge bg-success/15 text-success; }
+  .badge-error   { @apply badge bg-error/15 text-error; }
+  .badge-warning { @apply badge bg-warning/15 text-warning; }
+  .badge-info    { @apply badge bg-accent/15 text-accent-light; }
+  .badge-muted   { @apply badge bg-bg-tertiary text-muted; }
+
+  .input-base {
+    @apply bg-bg-primary border border-bg-tertiary rounded-lg px-3 py-2 text-sm
+           text-slate-200 placeholder-slate-600 focus:outline-none
+           focus:ring-2 focus:ring-accent/40 focus:border-accent/50 transition-colors;
+  }
+}
+
+/* ── Monaco editor overrides ─────────────────────────────────────────────── */
+.monaco-editor .margin {
+  background-color: #1A2332 !important;
+}
+.monaco-editor-background,
+.monaco-editor .inputarea.ime-input {
+  background-color: #1A2332 !important;
+}
+.monaco-editor .scroll-decoration {
+  box-shadow: none !important;
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes progress-bar {
+  0%   { width: 0%;   opacity: 1; }
+  70%  { width: 85%;  opacity: 1; }
+  100% { width: 100%; opacity: 0; }
+}
+
+.animate-progress-bar {
+  animation: progress-bar 8s ease-out forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.15s ease-out;
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.15s ease-out;
+}
+
+/* ── Resize handle ───────────────────────────────────────────────────────── */
+.resize-handle {
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* ── Prevent text selection during resize ────────────────────────────────── */
+body.resizing * {
+  user-select: none !important;
+  cursor: col-resize !important;
+}
